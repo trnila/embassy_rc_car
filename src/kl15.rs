@@ -3,6 +3,7 @@ use embassy_executor::task;
 use embassy_stm32::{
     adc::Adc,
     peripherals::{ADC1, PC0},
+    Peri,
 };
 use embassy_time::Timer;
 
@@ -10,11 +11,11 @@ use crate::KL15;
 
 pub struct KL15 {
     adc: Adc<'static, ADC1>,
-    pin: PC0,
+    pin: Peri<'static, PC0>,
 }
 
 impl KL15 {
-    pub fn new(adc: Adc<'static, ADC1>, pin: PC0) -> Self {
+    pub fn new(adc: Adc<'static, ADC1>, pin: Peri<'static, PC0>) -> Self {
         Self { adc, pin }
     }
 

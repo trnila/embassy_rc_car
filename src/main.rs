@@ -96,8 +96,8 @@ async fn main(spawner: Spawner) {
 
     let qei = Qei::new(
         peripherals.TIM2,
-        QeiPin::new_ch1(peripherals.PA0),
-        QeiPin::new_ch2(peripherals.PA1),
+        QeiPin::new(peripherals.PA0),
+        QeiPin::new(peripherals.PA1),
     );
 
     let mut can =
@@ -123,7 +123,7 @@ async fn main(spawner: Spawner) {
     let pwm_time = Duration::from_millis(20);
     let pwm_freq = hz((Duration::from_secs(1).as_micros() / pwm_time.as_micros()) as u32);
 
-    let ch1 = PwmPin::new_ch1(peripherals.PA6, OutputType::PushPull);
+    let ch1 = PwmPin::new(peripherals.PA6, OutputType::PushPull);
     let pwm = SimplePwm::new(
         peripherals.TIM3,
         Some(ch1),
@@ -193,11 +193,11 @@ async fn main(spawner: Spawner) {
     let rx_buf: &mut [u8; 32] = singleton!(RX_BUF: [u8; 32] = [0; 32]).unwrap();
     let uart = BufferedUart::new(
         peripherals.UART4,
-        UARTIRqs,
         peripherals.PC11,
         peripherals.PC10,
         tx_buf,
         rx_buf,
+        UARTIRqs,
         config,
     )
     .unwrap();
