@@ -41,10 +41,13 @@ mod can_scheduler;
 mod color_transition;
 mod kl15;
 mod lin_master;
-mod messages;
 mod rotary_encoder;
 mod servo;
 mod ultrasound;
+
+mod messages {
+    include!(concat!(env!("OUT_DIR"), "/messages.rs"));
+}
 
 const SLAVE: bool = false;
 

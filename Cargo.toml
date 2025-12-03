@@ -58,4 +58,4 @@ debug = [
 arb = []
 
 [build-dependencies]
-dbc-codegen = {git = "https://github.com/technocreatives/dbc-codegen", rev="af7cbf39bee2fd41229ba53f8db5b90b4782f61d"}
+dbc-codegen = {git = "https://github.com/oxibus/dbc-codegen", rev="cbc614623c12fd99ab2ca32a644684608e9303f1"}

@@ -1,22 +1,23 @@
 use dbc_codegen::{Config, FeatureConfig};
+use std::fs::write;
+use std::{env::var, path::PathBuf};
 
 fn main() {
-    println!("cargo:rustc-link-arg-bins=--nmagic");
-    println!("cargo:rustc-link-arg-bins=-Tlink.x");
-    #[cfg(feature = "defmt")]
-    println!("cargo:rustc-link-arg-bins=-Tdefmt.x");
-
     let dbc_path = "STM_BUS.dbc";
-    let dbc_file = std::fs::read(dbc_path).unwrap();
-    println!("cargo:rerun-if-changed={}", dbc_path);
-
+    let dbc_file = std::fs::read_to_string(dbc_path).unwrap();
+    println!("cargo:rerun-if-changed={dbc_path}");
     let config = Config::builder()
-        .dbc_name(dbc_path)
+        .dbc_name("example.dbc")
         .dbc_content(&dbc_file)
         .allow_dead_code(true)
         .check_ranges(FeatureConfig::Always)
         .build();
 
-    let mut out = std::io::BufWriter::new(std::fs::File::create("src/messages.rs").unwrap());
+    let mut out = Vec::new();
     dbc_codegen::codegen(config, &mut out).expect("dbc-codegen failed");
+    write(
+        PathBuf::from(var("OUT_DIR").unwrap()).join("messages.rs"),
+        String::from_utf8(out).unwrap(),
+    )
+    .unwrap();
 }
