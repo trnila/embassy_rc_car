@@ -1,4 +1,13 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.14"
+# dependencies = [
+#     "cantools",
+#     "python-can",
+#     "textual",
+#     "textual-slider",
+# ]
+# ///
 from dataclasses import dataclass
 from typing import Dict
 import can
